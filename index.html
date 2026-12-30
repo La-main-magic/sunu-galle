@@ -58,9 +58,9 @@
         <div class="share-toolbar">
           <div class="share-instructions">
             <strong>Comment lancer le film ?</strong>
-            <span>Ouvre le site vidéo dans un autre onglet, puis clique sur « Partager mon onglet » ou sur l’icône de partage dans la barre Jitsi.</span>
+            <span>Ouvre ton site vidéo dans un onglet. Clique ici pour ouvrir la même salle Jitsi dans un nouvel onglet, puis utilise son icône de partage d’écran.</span>
           </div>
-          <button id="shareScreenBtn" class="btn btn-primary btn-small hidden" type="button">▣ Partager mon onglet</button>
+          <button id="shareScreenBtn" class="btn btn-primary btn-small hidden" type="button">▣ Ouvrir le partage</button>
           <span id="sharePermissionNote" class="share-note">Seul l’hôte peut démarrer le partage.</span>
         </div>
         <div id="browserMount" class="browser-mount jitsi-mount">
@@ -71,7 +71,7 @@
           </div>
           <div id="jitsiMeet" class="jitsi-meet"></div>
         </div>
-        <div class="browser-footer"><span>Partage en direct via Jitsi Meet. Choisis l’onglet du film et active le partage audio si le navigateur le propose.</span><span id="videoSyncStatus">Connexion…</span></div>
+        <div class="browser-footer"><span>Partage en direct via Jitsi Meet. Lance le partage depuis l’onglet Jitsi ouvert et choisis l’onglet du film.</span><span id="videoSyncStatus">Connexion…</span></div>
       </section>
       <aside class="side-panel"><div class="side-section"><div class="side-heading"><h3>Participants</h3><span id="participantCount" class="count">0</span></div><div id="participants" class="participants"></div></div><div class="chat-section"><div class="side-heading"><h3>Discussion</h3><span class="chat-live">EN DIRECT</span></div><div id="chatMessages" class="chat-messages"><div class="chat-empty">Les messages de votre salon apparaîtront ici.</div></div><form id="chatForm" class="chat-form"><input id="chatInput" maxlength="500" autocomplete="off" placeholder="Écrire un message…"><button aria-label="Envoyer" type="submit">➤</button></form></div></aside>
     </div>

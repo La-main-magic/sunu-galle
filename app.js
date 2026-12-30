@@ -249,14 +249,19 @@ $("roomCode").addEventListener("keydown", event => {
 
 $("shareScreenBtn").addEventListener("click", () => {
   if (!isHost) return showNotice("Seul l’hôte peut partager son écran.");
-  if (!jitsiApi) return showNotice("La salle vidéo n’est pas encore prête.");
-  try {
-    // La commande est déclenchée directement par le clic de l'hôte pour autoriser le sélecteur du navigateur.
-    jitsiApi.executeCommand("toggleShareScreen");
-  } catch (error) {
-    console.error(error);
-    showNotice("Le partage d’écran n’a pas pu démarrer. Essaie depuis Chrome ou Edge sur ordinateur.");
+  if (!jitsiRoomName) return showNotice("La salle vidéo n’est pas encore prête.");
+
+  // Les navigateurs peuvent bloquer getDisplayMedia lorsqu'il est déclenché
+  // par une commande envoyée à un iframe cross-origin. On ouvre donc la même
+  // salle dans un onglet Jitsi normal : le clic sur son bouton natif de partage
+  // constitue alors directement le geste utilisateur attendu par le navigateur.
+  const shareUrl = `https://meet.jit.si/${encodeURIComponent(jitsiRoomName)}`;
+  const shareWindow = window.open(shareUrl, "_blank");
+  if (!shareWindow) {
+    showNotice("Le nouvel onglet a été bloqué. Autorise les fenêtres pop-up pour ce site, puis réessaie.");
+    return;
   }
+  showNotice("La salle Jitsi est ouverte dans un nouvel onglet. Dans cet onglet, clique sur l’icône de partage d’écran, puis choisis l’onglet de ton film.");
 });
 
 $("chatForm").addEventListener("submit", event => {

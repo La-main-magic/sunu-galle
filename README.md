@@ -59,3 +59,8 @@ sunu-cine/
 ├── README.md
 └── .env.example
 ```
+
+
+### Partage d’écran : correctif navigateur
+
+Le bouton « Ouvrir le partage » ouvre la même salle Jitsi dans un nouvel onglet. Lance le partage depuis le bouton natif de Jitsi dans cet onglet, puis sélectionne l’onglet du film et active le partage audio si le navigateur le propose. Cette méthode contourne les navigateurs qui bloquent le déclenchement de `getDisplayMedia` depuis une commande envoyée à un iframe. Autorise les pop-ups pour le domaine Ciné-Salon si le nouvel onglet ne s’ouvre pas.
