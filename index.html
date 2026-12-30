@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101512">
+  <meta name="description" content="Ciné-Salon — retrouvez vos proches dans un salon de visionnage partagé.">
+  <title>Ciné-Salon 2.0 — Regardons ensemble</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark"><i></i><i></i><i></i></span><span>CINÉ<span class="brand-accent">SALON</span><small>2.0 · REGARDONS ENSEMBLE</small></span></a>
+    <div class="top-right"><span class="online-dot"></span><span>La distance nous rapproche</span><span class="flag"><b></b><b></b><b></b></span></div>
+  </header>
+  <main>
+    <section id="homeView" class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> LE CINÉMA, ENSEMBLE, PARTOUT</div>
+        <h1>Les bons moments<br>se partagent <em>ensemble.</em></h1>
+        <p class="hero-sub">Crée ton salon privé, partage un onglet de ton navigateur et retrouve tes proches pour regarder ensemble, même à des milliers de kilomètres.</p>
+        <div class="hero-actions">
+          <button id="createBtn" class="btn btn-primary"><span>＋</span> Créer un salon</button>
+          <button id="joinToggle" class="btn btn-secondary">Rejoindre un salon <span>↗</span></button>
+        </div>
+        <div id="joinPanel" class="join-panel hidden">
+          <label for="roomCode">CODE DU SALON</label>
+          <div class="join-row"><input id="roomCode" maxlength="6" placeholder="Ex. A7K92P"><button id="joinBtn" class="btn btn-primary btn-small">Rejoindre</button></div>
+        </div>
+        <div class="trust-row"><span>✦</span> Privé par invitation <span class="trust-sep">·</span> Ordinateur & mobile</div>
+      </div>
+      <div class="hero-art" aria-label="Illustration décorative d'un salon de cinéma">
+        <div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div>
+        <div class="screen-card"><div class="screen-top"><span class="screen-dot"></span><span class="screen-dot"></span><span class="screen-dot"></span><span class="screen-url">cine-salon.app / watch-party</span></div><div class="screen-content"><div class="screen-play">▶</div><div class="screen-caption">VOTRE PROCHAIN SOUVENIR</div><div class="screen-sun"></div><div class="screen-hill hill-a"></div><div class="screen-hill hill-b"></div></div><div class="screen-bottom"><span>● SALON PRIVÉ</span><span>3 PARTICIPANTS</span></div></div>
+        <div class="float-pill pill-one">✦ <span>En direct</span></div><div class="float-pill pill-two"><span class="avatar-stack"><i>A</i><i>M</i><i>+</i></span> Vos proches sont là</div>
+      </div>
+    </section>
+    <section class="features">
+      <div class="section-heading"><span class="eyebrow">TOUT AU MÊME ENDROIT</span><h2>Plus qu'un écran partagé.</h2><p>Un espace simple pour se retrouver, discuter et regarder ensemble.</p></div>
+      <div class="feature-grid">
+        <article class="feature"><div class="feature-icon green">⌘</div><h3>Un salon privé</h3><p>Un code unique et un lien d'invitation pour retrouver facilement ton groupe.</p></article>
+        <article class="feature"><div class="feature-icon yellow">◉</div><h3>Partage d’écran</h3><p>Diffuse un onglet de navigateur pour regarder un site web ensemble.</p></article>
+        <article class="feature"><div class="feature-icon red">☷</div><h3>La discussion en direct</h3><p>Un chat intégré pour réagir et échanger pendant votre session.</p></article>
+      </div>
+    </section>
+    <footer><div class="footer-brand">CINÉ<span>SALON</span> <small>· FAIT AVEC ♥ AU SÉNÉGAL</small></div><span>POWERED BY <strong>BLACK CODEUR</strong> · La distance n’empêche pas les bons moments.</span></footer>
+  </main>
+
+  <section id="roomView" class="room-view hidden">
+    <div class="room-header"><div class="room-title"><button id="backBtn" class="icon-btn" aria-label="Retour">←</button><div><span class="eyebrow">VOTRE ESPACE PRIVÉ</span><h2>Salon <strong id="roomCodeLabel">------</strong></h2></div></div><div class="room-tools"><button id="copyInvite" class="btn btn-secondary btn-small">↗ Inviter</button><button id="leaveBtn" class="btn btn-danger btn-small">Quitter</button></div></div>
+    <div class="room-layout">
+      <section class="browser-panel">
+        <div class="panel-heading"><span><i class="live-dot"></i> ÉCRAN PARTAGÉ</span><span id="browserStatus" class="muted">Connexion en attente</span></div>
+        <div class="share-toolbar">
+          <div class="share-instructions">
+            <strong>Comment lancer le film ?</strong>
+            <span>Ouvre le site vidéo dans un autre onglet, puis clique sur « Partager mon onglet » ou sur l’icône de partage dans la barre Jitsi.</span>
+          </div>
+          <button id="shareScreenBtn" class="btn btn-primary btn-small hidden" type="button">▣ Partager mon onglet</button>
+          <span id="sharePermissionNote" class="share-note">Seul l’hôte peut démarrer le partage.</span>
+        </div>
+        <div id="browserMount" class="browser-mount jitsi-mount">
+          <div id="jitsiPlaceholder" class="browser-placeholder">
+            <div class="video-placeholder-icon">▶</div>
+            <h3>Préparation de votre salon vidéo</h3>
+            <p>La salle de partage va se connecter automatiquement. L’hôte pourra ensuite choisir l’onglet à diffuser.</p>
+          </div>
+          <div id="jitsiMeet" class="jitsi-meet"></div>
+        </div>
+        <div class="browser-footer"><span>Partage en direct via Jitsi Meet. Choisis l’onglet du film et active le partage audio si le navigateur le propose.</span><span id="videoSyncStatus">Connexion…</span></div>
+      </section>
+      <aside class="side-panel"><div class="side-section"><div class="side-heading"><h3>Participants</h3><span id="participantCount" class="count">0</span></div><div id="participants" class="participants"></div></div><div class="chat-section"><div class="side-heading"><h3>Discussion</h3><span class="chat-live">EN DIRECT</span></div><div id="chatMessages" class="chat-messages"><div class="chat-empty">Les messages de votre salon apparaîtront ici.</div></div><form id="chatForm" class="chat-form"><input id="chatInput" maxlength="500" autocomplete="off" placeholder="Écrire un message…"><button aria-label="Envoyer" type="submit">➤</button></form></div></aside>
+    </div>
+    <div id="toast" class="toast hidden"></div>
+  </section>
+
+  <div id="nameModal" class="modal hidden"><div class="modal-card"><div class="modal-symbol">✦</div><span class="eyebrow">BIENVENUE DANS TON SALON</span><h2>Comment on t'appelle ?</h2><p>Choisis un pseudo pour que tes proches te reconnaissent.</p><input id="nameInput" maxlength="24" placeholder="Ton pseudo"><button id="nameContinue" class="btn btn-primary full">Continuer</button></div></div>
+  <div id="notice" class="notice hidden"></div>
+  <script src="/socket.io/socket.io.js"></script><script src="https://meet.jit.si/external_api.js"></script><script src="/app.js"></script>
+</body>
+</html>
